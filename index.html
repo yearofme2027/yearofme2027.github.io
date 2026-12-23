@@ -919,9 +919,7 @@ function vOnboard(){
   if(ob.step===0)return `<div class="ob">${dots}<div class="brand" style="text-align:center;margin:14px 0 18px"><div class="t1" style="font-size:30px">Мой план на</div><div class="year" style="font-size:72px">2027</div><p style="margin-top:10px">Маленькие шаги — к большой мечте</p></div>
    <h3 style="margin:10px 4px 8px">Как тебя зовут?</h3>
    <input class="field" id="obName" placeholder="Твоё имя" value="${esc(ob.name)}" style="background:var(--card);font-size:17px;padding:14px 16px">
-   <h3 style="margin:20px 4px 10px">Выбери цвет приложения</h3>
-   <div class="themes">${THEMES.map(([id,n,g])=>`<button class="${S.color===id?'on':''}" data-obtheme="${id}"><i style="background:${g}"></i>${n}</button>`).join('')}</div>
-   <button class="btn wide" style="margin-top:22px" data-obnext="1">Дальше ✦</button></div>`;
+   <button class="btn wide" style="margin-top:26px" data-obnext="1">Дальше ✦</button></div>`;
   if(ob.step===1)return `<div class="ob">${dots}<div class="obhead"><h1 class="ttl">Карта желаний</h1><p class="obsub">Мечтай · Визуализируй · Сбывай</p><p class="mut sm">Пролистай темы и отметь ♡ то, о чём мечтаешь</p></div>
    ${STOCKS.length?WTHEMES.map(([id,nm,s])=>`<div class="obtheme"><div class="row" style="margin:0 4px 10px;align-items:baseline"><b class="serif" style="font-size:24px">${nm}</b><span class="mut sm">${s}</span></div><div class="obrow">${STOCKS.filter(p=>p.c===id).map(p=>{const on=ob.picked.includes(p.id);return `<button class="obph ${on?'on':''}" style="background-image:url(${p.s})" data-obpick="${p.id}" aria-label="${esc(p.l)}">${'<i>'+ico('heart')+'</i>'}<span>${esc(p.l)}</span></button>`}).join('')}</div></div>`).join(''):'<div class="empty">Нет файла photos.js рядом с приложением. Карту можно собрать позже из своих фото.</div>'}
    <div class="obbar"><button class="btn ghost" data-obnext="2" data-skip="1">Позже</button><button class="btn" style="flex:1" data-obnext="2">${ob.picked.length?`Выбрано ${ob.picked.length} · далее`:'Далее'} ›</button></div></div>`;
